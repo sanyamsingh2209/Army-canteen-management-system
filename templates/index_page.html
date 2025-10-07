@@ -1,0 +1,44 @@
+{% extends "base_layout.html" %}
+{% block content %}
+<div class="homepage">
+
+  <section class="hero">
+    <h1>Welcome to Army Canteen Online</h1>
+    <p>Order your favorite items easily and get them delivered quickly!</p>
+    <a href="{{ url_for('shop_page') }}" class="btn">Shop Now</a>
+  </section>
+
+  <section class="categories">
+    <h2>Categories</h2>
+    <div class="category-grid">
+      <div class="category">Fruits & Vegetables</div>
+      <div class="category">Dairy & Eggs</div>
+      <div class="category">Snacks</div>
+      <div class="category">Beverages</div>
+      <div class="category">Personal Care</div>
+      <div class="category">Frozen Foods</div>
+    </div>
+  </section>
+
+  <section class="featured-products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      {% for product in featured_products %}
+      <div class="product-card">
+        <img src="{{ url_for('static', filename='images/' + product.image_filename) }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.canteen_price }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="offers">
+    <h2>Special Offers</h2>
+    <div class="offer-banner">
+      <p>🎉 Get 20% off on selected items!</p>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

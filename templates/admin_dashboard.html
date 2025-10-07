@@ -1,0 +1,26 @@
+{% extends "base_layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Market Price</th>
+        <th>Canteen Price</th>
+        <th>Stock</th>
+        <th>Max/ User</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>₹{{ product.market_price }}</td>
+        <td>₹{{ product.canteen_price }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ product.max_per_user }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

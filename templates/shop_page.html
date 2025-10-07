@@ -1,0 +1,31 @@
+{% extends "base_layout.html" %}
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+<h2>Shop Products</h2>
+<table border="1">
+    <tr>
+        <th>Product</th>
+        <th>Market Price</th>
+        <th>Canteen Price</th>
+        <th>Stock</th>
+        <th>Max/ User</th>
+        <th>Action</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>₹{{ product.market_price }}</td>
+        <td>₹{{ product.canteen_price }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ product.max_per_user }}</td>
+        <td>
+            <form method="POST" action="#">
+                <input type="number" name="quantity" min="1" max="{{ product.max_per_user }}" value="1">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
